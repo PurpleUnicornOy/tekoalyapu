@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varaa aika</title>
+<meta name="claude:search" content="Ajanvaraussivu tekoälyapu-palvelulle. Asiakas valitsee paketin, päivän kalenterista ja vapaan kellonajan, täyttää yhteystietonsa ja lähettää varauspyynnön sähköpostilla. Tumma sivu magentan värisillä korostuksilla, kolmen palstan näkymä kuten tutuissa ajanvarauspalveluissa. Booking page, ajanvaraus, kalenterivaraus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#120814;--panel2:#1a0f1f;--ink:#fff;--soft:rgba(255,255,255,.7);--mag:#c714cc;--mag2:#d10fd6;--yel:#fffaa5;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0 0 .4em}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav b{font-weight:800;font-size:17px}
+nav b span{color:var(--mag2)}
+nav a{text-decoration:none;font-size:15px;padding:10px 0}
+nav a:hover{color:var(--mag2)}
+main{padding:clamp(20px,4vw,56px) max(5vw,16px)}
+.shell{max-width:1120px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);overflow:hidden;min-height:560px}
+.side{padding:28px;border-right:1px solid var(--line)}
+.ava{width:64px;height:64px;border-radius:50%;background:linear-gradient(160deg,var(--mag),#5a0a7a);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;border:2px solid #fff;margin-bottom:14px;overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:cover}
+.who{color:var(--soft);font-weight:600;font-size:15px;margin-bottom:4px}
+.side h1{font-size:26px}
+.meta{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px;color:var(--soft);font-weight:600;font-size:15px}
+.meta li{display:flex;gap:10px;align-items:flex-start}
+.meta svg{flex:none;margin-top:3px}
+.meta .hi{color:var(--yel)}
+.pk{display:grid;gap:10px;margin-top:22px}
+.pk label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;background:var(--panel2)}
+.pk label:has(input:checked){border-color:var(--mag2);box-shadow:0 0 0 3px rgba(209,15,214,.18)}
+.pk input{accent-color:var(--mag2);width:18px;height:18px;margin-top:3px;flex:none}
+.pk b{display:block}
+.pk small{color:var(--soft);font-size:13px}
+.main{padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:28px}
+.main h2{font-size:20px;grid-column:1/-1;margin:0}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-head b{font-size:17px;text-transform:capitalize}
+.nav-btn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(209,15,214,.14);color:var(--mag2);font-size:20px;cursor:pointer;font-weight:800}
+.nav-btn:disabled{opacity:.25;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.grid .dow{font-size:12px;font-weight:700;color:var(--soft);padding:6px 0}
+.day{aspect-ratio:1;max-height:56px;border-radius:50%;border:0;background:none;font-weight:600;cursor:default;color:rgba(255,255,255,.28);font-size:15px}
+.day.ok{background:rgba(209,15,214,.16);color:#fff;cursor:pointer;font-weight:800}
+.day.ok:hover{background:rgba(209,15,214,.32)}
+.day.sel{background:var(--mag2);color:#fff}
+.day.today{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.tz{margin-top:16px;font-size:13px;color:var(--soft)}
+.times h3{font-size:15px;font-weight:700;margin-bottom:12px;text-transform:capitalize}
+.slots{display:grid;gap:10px;max-height:420px;overflow:auto;padding-right:4px}
+.slot{display:flex;gap:8px}
+.slot button{flex:1;min-height:48px;border-radius:10px;border:1px solid var(--mag2);background:none;color:var(--mag2);font-weight:800;cursor:pointer;font-size:16px}
+.slot button:hover{background:rgba(209,15,214,.12)}
+.slot.on button.t{background:#3a3a3a;border-color:#3a3a3a;color:#fff}
+.slot button.go{display:none;background:var(--mag2);color:#fff;border-color:var(--mag2)}
+.slot.on button.go{display:block}
+.empty{color:var(--soft);font-size:15px}
+.form{padding:28px;max-width:560px}
+.form .back{border:0;background:none;color:var(--mag2);font-weight:700;cursor:pointer;padding:10px 0;margin-bottom:8px}
+.form label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+.form input,.form textarea{width:100%;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:var(--panel2)}
+.form textarea{min-height:110px;resize:vertical}
+.form input:focus,.form textarea:focus{border-color:var(--mag2);outline:none;box-shadow:0 0 0 3px rgba(209,15,214,.25)}
+.req{color:var(--mag2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:12px;background:linear-gradient(180deg,#d63fda,var(--mag));color:#fff;font-weight:700;border:0;font-size:16px;box-shadow:0 4px 0 #7a0c7d;cursor:pointer;text-decoration:none;margin-top:22px}
+.btn.alt{background:var(--panel2);box-shadow:none;border:1px solid rgba(255,255,255,.35)}
+.err{color:#ff9bd2;font-size:14px;margin-top:8px;min-height:1.2em}
+.done{padding:clamp(28px,5vw,56px);max-width:640px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--mag2);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;margin-bottom:16px}
+.sum{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0;display:grid;gap:6px}
+.sum b{color:var(--yel)}
+.done p{color:var(--soft)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.hidden{display:none!important}
+@media(max-width:900px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .side{border-right:0;border-bottom:1px solid var(--line)}
+ .main{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<nav><b>Tekoälyapu<span>.</span></b><a href="index.html">← Takaisin palvelusivulle</a></nav>
+<main>
+ <div class="shell">
+  <aside class="side">
+   <div class="ava" id="ava">N</div>
+   <div class="who">Nicola</div>
+   <h1 id="pkName">Pikastartti</h1>
+   <ul class="meta">
+    <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="pkDur">1,5 h</span></li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5 21 7v10l-5.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="pkWhere">Etäsessio, linkki lähetetään vahvistuksen yhteydessä</span></li>
+    <li class="hi"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="pkPrice">190 € (alv 0 %)</span></li>
+   </ul>
+   <div class="pk" id="pk" role="radiogroup" aria-label="Valitse paketti"></div>
+  </aside>
+
+  <section id="stepPick">
+   <div class="main">
+    <h2>Valitse päivä ja aika</h2>
+    <div>
+     <div class="cal-head">
+      <button class="nav-btn" id="prev" aria-label="Edellinen kuukausi">‹</button>
+      <b id="month" aria-live="polite"></b>
+      <button class="nav-btn" id="next" aria-label="Seuraava kuukausi">›</button>
+     </div>
+     <div class="grid" id="grid"></div>
+     <div class="tz">Aikavyöhyke: Suomen aika (Helsinki)</div>
+    </div>
+    <div class="times">
+     <h3 id="dayTitle">Valitse päivä</h3>
+     <div class="slots" id="slots"><p class="empty">Vapaat ajat näkyvät tässä, kun valitset päivän kalenterista.</p></div>
+    </div>
+   </div>
+  </section>
+
+  <section id="stepForm" class="hidden">
+   <form class="form" id="form" novalidate>
+    <button type="button" class="back" id="back">← Vaihda aikaa</button>
+    <h2>Täytä tietosi</h2>
+    <p id="chosen" style="color:var(--yel);font-weight:700;margin:0"></p>
+    <label for="f-name">Nimi <span class="req">*</span></label>
+    <input id="f-name" name="name" autocomplete="name" required>
+    <label for="f-company">Yritys ja toimiala <span class="req">*</span></label>
+    <input id="f-company" name="company" autocomplete="organization" required>
+    <label for="f-email">Sähköposti <span class="req">*</span></label>
+    <input id="f-email" name="email" type="email" autocomplete="email" required>
+    <label for="f-phone">Puhelin</label>
+    <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+    <label for="f-msg">Mihin töihin haluaisit apua?</label>
+    <textarea id="f-msg" name="msg" placeholder="Esim. somepostaukset, asiakasviestit, tarjoukset"></textarea>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit">Vahvista varaus</button>
+   </form>
+  </section>
+
+  <section id="stepDone" class="hidden">
+   <div class="done">
+    <div class="ok" aria-hidden="true">✓</div>
+    <h2>Viimeistele varaus lähettämällä viesti</h2>
+    <p>Sähköpostiisi aukesi valmis varausviesti. Lähetä se, niin Nicola vahvistaa ajan ja lähettää etälinkin sähköpostilla.</p>
+    <div class="sum" id="sum"></div>
+    <p>Jos sähköposti ei auennut, kopioi tiedot ja lähetä ne osoitteeseen <b style="color:#fff">nicola@purpleunicorn.fi</b>.</p>
+    <div class="row">
+     <a class="btn" id="mailAgain" href="#">Avaa viesti uudelleen</a>
+     <button class="btn alt" type="button" id="copy">Kopioi tiedot</button>
+    </div>
+    <div class="err" id="copyMsg" role="status"></div>
+   </div>
+  </section>
+ </div>
+</main>
+
+<script>
+{
+ // ===== Asetukset: muokkaa näitä =====
+ const EMAIL = "nicola@purpleunicorn.fi";
+ const PHOTO = "";                       // esim. "nicola.jpg"
+ const DAYS = [1,2,3,4,5];               // varattavat viikonpäivät (1 = ma ... 5 = pe)
+ const TIMES = ["09:00","11:00","13:00","15:00"]; // aloitusajat
+ const MIN_DAYS_AHEAD = 1;               // aikaisintaan huomenna
+ const MAX_DAYS_AHEAD = 42;              // enintään 6 viikkoa eteenpäin
+ const CLOSED = ["2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01","2027-01-06","2027-03-26","2027-03-29","2027-05-01","2027-05-06"]; // pyhät ja lomat
+
+ // Varatut ajat Outlook-kalenterista (vain kellonajat). Sivu lukee ajantasaiset ajat tiedostosta busy.json; tämä on varalla.
+let BUSY = {
+  "2026-12-23":["10:00-10:30"],
+  "2026-12-28":["09:00-11:00","13:00-16:00"],
+  "2026-12-29":["12:00-16:00"],
+  "2026-12-30":["10:00-10:30","12:00-16:00"],
+  "2027-01-04":["09:00-11:00","13:00-16:00"],
+  "2027-01-05":["10:00-10:30","11:00-12:00","13:00-16:00"],
+  "2027-01-07":["09:30-09:50","11:00-12:00","14:00-16:05"],
+  "2027-01-08":["10:00-10:30","12:00-13:00","13:30-15:30","17:00-19:00"],
+  "2027-01-11":["09:00-11:00","13:00-16:00"],
+  "2027-01-12":["14:30-16:00"],
+  "2027-01-13":["10:00-10:30","12:00-16:00"],
+  "2027-01-14":["11:00-12:00"],
+  "2027-01-15":["12:00-16:00"],
+  "2027-01-18":["09:00-11:00"],
+  "2027-01-20":["10:00-10:30"],
+  "2027-01-21":["11:00-12:00"],
+  "2027-01-25":["09:00-11:00"],
+  "2027-01-26":["09:00-12:10","14:30-16:00"],
+  "2027-01-27":["10:00-10:30"],
+  "2027-01-28":["11:00-12:00"],
+  "2027-02-01":["09:00-11:00"]
+ };
+ const SLOT_MIN = 90;                    // varattavan ajan pituus minuutteina
+ const PACKS = [
+  {id:"pikastartti", name:"Pikastartti", dur:"1,5 h", price:"190 € (alv 0 %)", where:"Etäsessio, linkki lähetetään vahvistuksen yhteydessä"},
+  {id:"kayttoonotto", name:"Käyttöönotto", dur:"Ensimmäinen sessio 1,5 h", price:"790 € (alv 0 %), 3 sessiota", where:"Etäsessiot, seuraavat ajat sovitaan yhdessä"},
+  {id:"tyopaja", name:"Tiimityöpaja", dur:"20 min alkukartoitus", price:"990 € (alv 0 %)", where:"Puhelu tai etäpalaveri, työpajan aika sovitaan sen jälkeen"}
+ ];
+ // =====================================
+
+ const $ = id => document.getElementById(id);
+ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const pad = n => String(n).padStart(2,'0');
+ const key = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+ const MONTHS = ["tammikuu","helmikuu","maaliskuu","huhtikuu","toukokuu","kesäkuu","heinäkuu","elokuu","syyskuu","lokakuu","marraskuu","joulukuu"];
+ const WD = ["sunnuntai","maanantai","tiistai","keskiviikko","torstai","perjantai","lauantai"];
+ const fmtDay = d => `${WD[d.getDay()]} ${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`;
+
+ const today = new Date(); today.setHours(0,0,0,0);
+ const first = new Date(today); first.setDate(first.getDate()+MIN_DAYS_AHEAD);
+ const last = new Date(today); last.setDate(last.getDate()+MAX_DAYS_AHEAD);
+ const mins = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+ const freeTimes = k => TIMES.filter(t => { const a = mins(t), b = a + SLOT_MIN; return !(BUSY[k]||[]).some(r => { const [x,y] = r.split('-').map(mins); return a < y && x < b; }); });
+ const isOpen = d => d >= first && d <= last && DAYS.includes(d.getDay()) && !CLOSED.includes(key(d)) && freeTimes(key(d)).length > 0;
+
+ const st = {pack: PACKS[0].id, view: new Date(today.getFullYear(), today.getMonth(), 1), day: null, time: null, sent: false};
+ const fromHash = location.hash.slice(1);
+ if (PACKS.some(p => p.id === fromHash)) st.pack = fromHash;
+
+ const pack = () => PACKS.find(p => p.id === st.pack);
+
+ function drawPack(){
+  const p = pack();
+  $('pkName').textContent = p.name; $('pkDur').textContent = p.dur; $('pkPrice').textContent = p.price; $('pkWhere').textContent = p.where;
+  $('pk').innerHTML = PACKS.map(x => `<label><input type="radio" name="pack" id="pk-${esc(x.id)}" value="${esc(x.id)}" ${x.id===st.pack?'checked':''}><span><b>${esc(x.name)}</b><small>${esc(x.dur)} · ${esc(x.price.split(' (')[0])}</small></span></label>`).join('');
+ }
+
+ function drawCal(){
+  const y = st.view.getFullYear(), m = st.view.getMonth();
+  $('month').textContent = `${MONTHS[m]} ${y}`;
+  const start = (new Date(y,m,1).getDay()+6)%7;
+  const n = new Date(y,m+1,0).getDate();
+  let h = ["ma","ti","ke","to","pe","la","su"].map(d=>`<div class="dow">${d}</div>`).join('');
+  for (let i=0;i<start;i++) h += '<div></div>';
+  for (let d=1; d<=n; d++){
+   const dt = new Date(y,m,d), k = key(dt), ok = isOpen(dt);
+   const cls = ['day', ok?'ok':'', st.day===k?'sel':'', +dt===+today?'today':''].join(' ');
+   h += `<button class="${cls}" ${ok?`data-d="${k}" aria-label="${esc(fmtDay(dt))}"`:'disabled aria-hidden="true"'}>${d}</button>`;
+  }
+  $('grid').innerHTML = h;
+  $('prev').disabled = y===today.getFullYear() && m===today.getMonth();
+  $('next').disabled = new Date(y,m+1,1) > last;
+ }
+
+ function drawSlots(){
+  if (!st.day){ $('dayTitle').textContent = 'Valitse päivä'; $('slots').innerHTML = '<p class="empty">Vapaat ajat näkyvät tässä, kun valitset päivän kalenterista.</p>'; return; }
+  const [y,m,d] = st.day.split('-').map(Number);
+  $('dayTitle').textContent = fmtDay(new Date(y,m-1,d));
+  $('slots').innerHTML = freeTimes(st.day).map(t => `<div class="slot ${st.time===t?'on':''}"><button class="t" type="button" data-t="${t}">${t}</button><button class="go" type="button" data-go="${t}">Seuraava</button></div>`).join('');
+ }
+
+ function show(step){
+  ['stepPick','stepForm','stepDone'].forEach(s => $(s).classList.toggle('hidden', s!==step));
+  window.scrollTo({top:0});
+ }
+
+ function summary(){
+  const [y,m,d] = st.day.split('-').map(Number);
+  const v = id => $(id).value.trim();
+  return [
+   `Paketti: ${pack().name}`,
+   `Aika: ${fmtDay(new Date(y,m-1,d))} klo ${st.time} (Suomen aikaa)`,
+   `Kesto: ${pack().dur}`,
+   `Nimi: ${v('f-name')}`,
+   `Yritys ja toimiala: ${v('f-company')}`,
+   `Sähköposti: ${v('f-email')}`,
+   v('f-phone') ? `Puhelin: ${v('f-phone')}` : '',
+   v('f-msg') ? `Toiveet: ${v('f-msg')}` : ''
+  ].filter(Boolean);
+ }
+ function mailto(lines){
+  const subj = `Ajanvaraus: ${pack().name} ${st.day.split('-').reverse().join('.')} klo ${st.time}`;
+  const body = `Hei Nicola!\n\nHaluaisin varata ajan:\n\n${lines.join('\n')}\n\nTerveisin,\n${$('f-name').value.trim()}`;
+  return `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+ }
+
+ $('pk').addEventListener('change', e => { st.pack = e.target.value; drawPack(); snap(); });
+ $('prev').addEventListener('click', () => { st.view = new Date(st.view.getFullYear(), st.view.getMonth()-1, 1); drawCal(); });
+ $('next').addEventListener('click', () => { st.view = new Date(st.view.getFullYear(), st.view.getMonth()+1, 1); drawCal(); });
+ $('grid').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; st.day = b.dataset.d; st.time = null; drawCal(); drawSlots(); snap(); });
+ $('slots').addEventListener('click', e => {
+  const t = e.target.closest('[data-t]'), g = e.target.closest('[data-go]');
+  if (t){ st.time = t.dataset.t; drawSlots(); snap(); $('slots').querySelector('.on .go')?.focus(); }
+  if (g){ $('chosen').textContent = `${pack().name} · ${$('dayTitle').textContent} klo ${st.time}`; show('stepForm'); $('f-name').focus(); snap(); }
+ });
+ $('back').addEventListener('click', () => { show('stepPick'); snap(); });
+ $('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const need = [['f-name','nimesi'],['f-company','yrityksesi ja toimialasi'],['f-email','sähköpostiosoitteesi']];
+  const miss = need.find(([id]) => !$(id).value.trim());
+  if (miss){ $('err').textContent = `Kirjoita vielä ${miss[1]}.`; $(miss[0]).focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('f-email').value.trim())){ $('err').textContent = 'Tarkista sähköpostiosoite.'; $('f-email').focus(); return; }
+  $('err').textContent = '';
+  const lines = summary(), href = mailto(lines);
+  $('sum').innerHTML = lines.map(l => { const i = l.indexOf(': '); return `<div><b>${esc(l.slice(0,i))}:</b> ${esc(l.slice(i+2))}</div>`; }).join('');
+  $('mailAgain').href = href;
+  st.sent = true; show('stepDone'); snap();
+  location.href = href;
+ });
+ $('copy').addEventListener('click', async () => {
+  const text = `Vastaanottaja: ${EMAIL}\n\n${summary().join('\n')}`;
+  try { await navigator.clipboard.writeText(text); $('copyMsg').textContent = 'Tiedot kopioitu.'; }
+  catch { $('copyMsg').textContent = 'Kopiointi ei onnistunut. Valitse tiedot yltä ja kopioi ne itse.'; }
+ });
+
+ if (PHOTO){ const i = document.createElement('img'); i.src = PHOTO; i.alt = 'Nicola'; $('ava').textContent = ''; $('ava').appendChild(i); }
+
+ const hot = window.claude?.hot;
+ function snap(){ hot?.snapshot?.(() => ({pack:st.pack, day:st.day, time:st.time, step: $('stepForm').classList.contains('hidden') ? 'pick' : 'form'})); }
+ function start(d){
+  if (d && d.pack && PACKS.some(p=>p.id===d.pack)) st.pack = d.pack;
+  if (d && d.day){ st.day = d.day; st.time = d.time || null; const [y,m] = d.day.split('-').map(Number); st.view = new Date(y, m-1, 1); }
+  drawPack(); drawCal(); drawSlots();
+  if (d && d.step === 'form' && st.day && st.time){ $('chosen').textContent = `${pack().name} · ${$('dayTitle').textContent} klo ${st.time}`; show('stepForm'); }
+ }
+ hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+ fetch('busy.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j || !j.busy) return;
+  BUSY = j.busy;
+  if (st.day && !freeTimes(st.day).includes(st.time)) st.time = null;
+  drawCal(); drawSlots();
+ }).catch(() => {});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
