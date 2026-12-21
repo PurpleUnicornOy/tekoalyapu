@@ -103,7 +103,7 @@ nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 .about{position:relative;overflow:hidden;background:var(--mag);border-block:1px solid var(--line)}
 .about .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);align-items:center}
 .about .ava{aspect-ratio:1;max-width:260px;width:100%;border-radius:50%;overflow:hidden;background:var(--bg);border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:clamp(64px,9vw,110px);font-weight:900}
-.about .ava img{width:100%;height:100%;object-fit:cover}
+.about .ava img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;transform:scale(1.6);transform-origin:55% 25%}
 .about p{color:#fff}
 .about h2{color:#fff}
 
@@ -248,7 +248,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
  const BOOKING = "varaa.html";
  const EMAIL = "nicola@purpleunicorn.fi";
  const PHONE = "+358 44 983 6010";
- const PHOTO = "";
+ const PHOTO = "nicola.jpg";
 
  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
