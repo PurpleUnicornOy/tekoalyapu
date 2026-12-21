@@ -206,8 +206,8 @@ details p{color:var(--soft);margin:0 0 22px}
 .final h2{font-size:clamp(42px,6vw,84px);line-height:.98;letter-spacing:-.05em}
 .final p{color:var(--soft);margin:22px 0 30px;font-size:17px}
 .contact{display:grid}
-.contact a,.contact div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:16px}
-.contact span{font-weight:600;color:var(--dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.contact a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:16px}
+.contact span{display:block;font-weight:600;color:var(--dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .contact a:hover{color:var(--a2)}
 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:28px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
 
@@ -349,7 +349,6 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   <div class="contact">
    <a id="mail" href="#"><span>Sähköposti</span></a>
    <a id="tel" href="#"><span>Puhelin</span></a>
-   <div><span>Laskutus</span>Sähköposti- tai verkkolasku, 14 pv</div>
   </div>
  </div>
 </section>
