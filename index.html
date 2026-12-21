@@ -199,7 +199,7 @@ details[open] summary::after{transform:rotate(45deg);color:var(--a2)}
 details p{color:var(--soft);margin:0 0 22px}
 
 /* final */
-.final .card{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;padding:clamp(32px,6vw,80px);border-radius:28px;background:var(--card);border:1px solid var(--line2)}
+.final .card{position:relative;overflow:hidden;overflow:clip;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;padding:clamp(32px,6vw,80px);border-radius:28px;background:var(--card);border:1px solid var(--line2)}
 .final .card::before{content:"";position:absolute;right:-15%;top:-50%;width:720px;height:620px;background:radial-gradient(closest-side,rgba(177,140,255,.35),transparent 70%);pointer-events:none}
 .final .card::after{content:"";position:absolute;left:-15%;bottom:-60%;width:620px;height:520px;background:radial-gradient(closest-side,rgba(255,138,223,.18),transparent 70%);pointer-events:none}
 .final .card>*{position:relative;z-index:1}
