@@ -101,6 +101,14 @@ nav .btn{min-height:44px;padding:8px 20px;font-size:15px;white-space:nowrap}
 .prompt mark{color:#000;padding:2px 4px;border-radius:6px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:outline .15s}
 .prompt mark:hover,.prompt mark.sel{outline:3px solid #000}
 .m1{background:var(--pink)}.m2{background:var(--yel);box-shadow:inset 0 0 0 2px #000}.m3{background:var(--lil)}.m4{background:#9ef0d0}.m5{background:#ffc78a}
+.ans{font-size:17px;line-height:1.6}
+.gp{margin:0 0 14px}
+.gt{overflow-x:auto;margin:4px 0 18px}
+.gt table{width:100%;border-collapse:collapse;font-size:15px}
+.gt th{text-align:left;font-size:12px;font-weight:800;padding:6px 8px;color:rgba(255,255,255,.75)}
+.gt td{padding:10px 8px;border-top:1px solid rgba(255,255,255,.25);font-weight:700}
+.gt tr.best td{background:var(--yel);color:#000}
+.gt tr.best td:first-child{border-radius:10px 0 0 10px}.gt tr.best td:last-child{border-radius:0 10px 10px 0}
 .why{margin-top:18px;padding:18px 20px;border-radius:18px;background:#000;color:#fff;min-height:96px}
 .why b{display:block;font-size:13px;font-weight:800;color:var(--yel);margin-bottom:4px}
 .why p{margin:0;color:rgba(255,255,255,.86);font-size:16px}
@@ -217,7 +225,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
  <div>
   <div class="hi"><img id="heroava" alt="Nicola"><span class="hand">Moi, mä oon Nicola!</span></div>
   <h1>Tekoäly tekee rutiinit. <span class="u">Sinä<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 10" fill="none" stroke="#fffaa5" stroke-width="7" stroke-linecap="round"/></svg></span> teet loput.</h1>
-  <p class="lead">Opetan sinulle kädestä pitäen, miten somepostaukset, asiakasviestit ja tarjoukset syntyvät minuuteissa sinun omalla äänelläsi.</p>
+  <p class="lead">Opetan sinulle kädestä pitäen, miten tekoäly laskee tarjoukset, hoitaa hankalat asiakasviestit ja toimii sparraajana isommissakin päätöksissä.</p>
   <div class="cta">
    <a class="btn book" href="varaa.html">Varaa Pikastartti →</a>
    <a class="btn ghost" href="#salaisuus">Mikä on salaisuus?</a>
@@ -239,7 +247,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 <section class="band secret" id="salaisuus">
  <div class="wrap">
   <h2>Sama tekoäly. Eri kehote.</h2>
-  <p class="lead">Useimmat kirjoittavat tekoälylle yhden lauseen ja saavat mainoksen näköistä tekstiä. Paina kytkintä ja katso, mitä tapahtuu, kun kehote on tehty kunnolla.</p>
+  <p class="lead">Useimmat kysyvät tekoälyltä yhden lauseen ja saavat ympäripyöreän vastauksen. Paina kytkintä ja katso, mitä tapahtuu, kun kehote on tehty kunnolla: tekoäly laskee, vertailee ja antaa suosituksen.</p>
   <div class="sw">
    <span id="lblBad" class="on">Tavallinen kehote</span>
    <button class="tog" id="tog" role="switch" aria-checked="false" aria-label="Näytä hyvä kehote"></button>
@@ -251,7 +259,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
     <pre class="prompt" id="cPrompt"></pre>
     <div id="whyBox"></div>
    </div>
-   <div class="r" id="cRes"><span class="lbl">Tekoälyn vastaus</span><pre id="cAns"></pre></div>
+   <div class="r" id="cRes"><span class="lbl">Tekoälyn vastaus</span><div id="cAns" class="ans"></div></div>
   </div>
  </div>
 </section>
@@ -336,45 +344,44 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
- const TRADES = [{id:"kampaamo",n:"Kampaamo"},{id:"valmentaja",n:"Valmentaja"},{id:"remontti",n:"Remontti"},{id:"kauppa",n:"Verkkokauppa"}];
- const TASKS = [{id:"some",n:"Somepostaus"},{id:"viesti",n:"Vastaus asiakkaalle"},{id:"tarjous",n:"Tarjous"}];
+ const TRADES = [{id:"ravintola",n:"Ravintola"},{id:"valmentaja",n:"Valmentaja"},{id:"remontti",n:"Remontti"},{id:"kauppa",n:"Verkkokauppa"}];
+ const TASKS = [{id:"sparraus",n:"Liiketoiminnan sparraus"},{id:"viesti",n:"Hankala asiakas"},{id:"tarjous",n:"Tarjous laskelmineen"}];
  const EX = {
-  kampaamo:{
-   some:["Olet Kampaamo Sointun somevastaava. Kirjoita Instagram-postaus talven kuivista hiuksista. Sävy lämmin ja rento, sinuttelu. Enintään 70 sanaa. Lopuksi kehotus varata aika ja kolme hashtagia.",
-    "Pakkanen ja sisäilma kuivattavat hiuksia nopeasti. Kolme vinkkiä, joilla tukka pysyy pehmeänä: pese viileämmällä vedellä, käytä hoitoainetta joka pesulla ja suojaa latvat ennen föönausta.\n\nJos latvat ovat jo halkeilleet, tasoitus tekee ihmeitä. Varaa aika profiilin linkistä, niin katsotaan yhdessä, mitä sinun hiuksesi kaipaavat.\n\n#kampaamo #talvihiukset #hiustenhoito"],
-   viesti:["Asiakas kysyy, ehtiikö hän tällä viikolla raitoihin ja paljonko ne maksavat. Vapaita aikoja on torstaina klo 14 ja perjantaina klo 10. Raidat 120–160 € pituuden mukaan. Kirjoita ystävällinen ja lyhyt vastaus.",
-    "Hei! Kiva kun kysyit. Tällä viikolla vapaana on torstai klo 14 ja perjantai klo 10. Raidat maksavat 120–160 € hiusten pituudesta riippuen, ja tarkka hinta selviää paikan päällä.\n\nKumpi aika sopisi sinulle? Laitan sen heti nimellesi.\n\nTerveisin Sointu"],
-   tarjous:["Tee tarjous hääkampauksista morsiamelle ja kahdelle kaasolle. Hinnat: koekampaus 80 €, morsian 180 €, kaaso 90 €/hlö, matkat 0,50 €/km. Selkeä rakenne ja voimassaoloaika loppuun.",
-    "Hääkampaukset – tarjous\n\nKoekampaus viikkoa ennen häitä   80 €\nMorsiamen kampaus   180 €\nKaasojen kampaukset 2 × 90 €   180 €\nMatkakulut   0,50 €/km\n\nYhteensä 440 € + matkat\n\nKampaukset tehdään paikan päällä, aikataulu sovitaan koekampauksen yhteydessä. Tarjous on voimassa 30 päivää."]
+  ravintola:{
+   sparraus:["Toimi sparraajanani. Lounaalla käy arkisin 80 asiakasta, mutta maanantaista keskiviikkoon illat ovat lähes tyhjiä, noin 8 pöytää. Ehdota kolme ideaa, joilla alkuviikon illat täyttyvät, ja arvioi kunkin kustannus ja riski.",
+    "1. Lounasasiakkaille illan kutsu\nAnna lounaalla kortti: alkuviikon illallisella jälkiruoka talon puolesta. Asiakkaat tuntevat jo paikan, joten kynnys tulla on matala.\nKustannus: jälkiruoan raaka-aineet. Riski: pieni.\n\n2. Toistuva teemailta\nKeskiviikkoisin yksi kiinteä teema, esimerkiksi viinimaistelu pienellä menulla. Kun ilta toistuu, asiakkaat oppivat sen.\nKustannus: suunnittelu ja markkinointi. Riski: keskikokoinen, vaatii pari kuukautta.\n\n3. Yritysten tiimi-illalliset\nTarjoa lähialueen yrityksille alkuviikon illat kiinteällä ryhmämenulla.\nKustannus: myyntityö. Riski: pieni, koska ryhmät varataan etukäteen.\n\nNopein kokeilla on ykkönen: sen voi aloittaa jo huomenna."],
+   viesti:["Asiakas kirjoitti Googleen yhden tähden arvion: ruoka tuli 45 minuuttia myöhässä eikä kukaan pahoitellut. Totta, keittiöstä puuttui sairastumisen vuoksi kokki. Kirjoita julkinen vastaus: ei puolustelua, aito pahoittelu, mitä muutamme ja kutsu takaisin.",
+    "Hei, ja kiitos että kerroit kokemuksestasi. Olet täysin oikeassa: 45 minuutin odotus on liian pitkä, ja se, ettei kukaan tullut pahoittelemaan, on vielä pahempi.\n\nKeittiössämme oli sinä iltana yksi kokki vähemmän, mutta sen olisi pitänyt näkyä sinulle avoimena tiedottamisena eikä hiljaisuutena. Olemme sopineet, että jatkossa salissa kerrotaan viiveistä heti.\n\nHaluaisimme korjata kokemuksesi. Laita meille viestiä, niin seuraava illallinen on meidän tarjoamamme.\n\nTerveisin Bistro Kaarnan Mikko"],
+   tarjous:["Tee tarjous 25 hengen pikkujoulupäivällisestä: kolmen ruokalajin menu 59 €/hlö, juomapaketti 28 €/hlö, ei tilavuokraa yli 20 hengen ryhmiltä. Peruutus maksutta 14 päivää ennen, sen jälkeen 50 %. Laske summat valmiiksi.",
+    "Pikkujoulupäivällinen, 25 henkilöä\n\nKolmen ruokalajin menu 25 × 59 €   1 475 €\nJuomapaketti 25 × 28 €   700 €\nTilavuokra   0 €\n\nYhteensä 2 175 € (sis. alv)\n\nPeruutusehdot: maksuton peruutus viimeistään 14 päivää ennen tilaisuutta, sen jälkeen veloitamme 50 % tarjouksen summasta. Tarjous on voimassa 30 päivää."]
   },
   valmentaja:{
-   some:["Olet personal trainer Kiden somevastaava. Kirjoita LinkedIn-postaus siitä, miksi lyhytkin treeni kannattaa kiireisenä viikkona. Sävy asiantunteva mutta helposti lähestyttävä. Enintään 80 sanaa, lopuksi kysymys lukijalle.",
-    "Kiireinen viikko ei tarkoita, että treeni pitää jättää väliin. 20 minuutin kuntopiiri kolmesti viikossa pitää lihaskunnon yllä ja tuo energiaa arkeen.\n\nTärkeintä ei ole täydellinen ohjelma vaan se, että lähtee liikkeelle. Teen asiakkaideni kanssa aina ensin ohjelman, joka mahtuu oikeaan kalenteriin.\n\nMontako minuuttia sinun viikostasi löytyisi liikunnalle?"],
-   viesti:["Uusi asiakas kysyy, sopiiko valmennus aloittelijalle, jolla on selkävaivoja. Kerro, että aloitamme alkukartoituksella, ja ehdota maksutonta 20 minuutin puhelua. Lyhyt ja rauhoittava sävy.",
-    "Hei ja kiitos viestistä! Valmennus sopii hyvin myös aloittelijalle. Selkävaivat otetaan huomioon alusta asti: aloitamme alkukartoituksella, jossa käydään läpi taustasi ja tavoitteesi, ja ohjelma rakennetaan sen pohjalta.\n\nSovitaanko maksuton 20 minuutin puhelu? Kerro, mikä aika sinulle sopisi.\n\nTerveisin Kide"],
+   sparraus:["Toimi sparraajanani. Tammikuussa uusia asiakkaita tulee paljon, mutta helmikuussa noin puolet lopettaa. Ehdota kolme konkreettista keinoa pitää heidät mukana ja kerro, paljonko kukin vie aikaani viikossa.",
+    "1. Välitavoite helmikuun puoliväliin\nSovi jokaisen uuden asiakkaan kanssa yksi pieni tavoite, joka saavutetaan juuri silloin, kun moni muuten lopettaisi.\nAikaa: noin 5 min asiakasta kohden aloituksessa.\n\n2. Perjantain henkilökohtainen viesti\nLyhyt viesti: miten viikko meni ja mikä on ensi viikon juttu. Tekoäly kirjoittaa pohjan, sinä lisäät nimen ja yhden havainnon.\nAikaa: noin 15 min viikossa.\n\n3. Neljän viikon ryhmähaaste\nKutsu tammikuun aloittajat yhteiseen helmikuun haasteeseen, jotta kukaan ei treenaa yksin.\nAikaa: 1 h suunnitteluun, sitten noin 20 min viikossa.\n\nAloittaisin kohdasta 2: se vie vähiten aikaa ja näkyy asiakkaalle heti."],
+   viesti:["Asiakas haluaa rahansa takaisin 10 kerran kortista, josta hän on käyttänyt 6 kertaa. Ehtojen mukaan kortti ei ole palautettavissa, mutta haluan pitää välit hyvinä. Ehdota kortin jäädyttämistä 3 kuukaudeksi. Ystävällinen mutta selkeä vastaus.",
+    "Hei, ja kiitos kun kerroit tilanteestasi suoraan.\n\nKorttiemme ehtojen mukaan käyttämättömiä kertoja ei voi palauttaa rahana. Ymmärrän kuitenkin, että elämässä tulee tilanteita, jolloin treenit eivät vain sovi kalenteriin.\n\nVoin jäädyttää korttisi kolmeksi kuukaudeksi, jolloin neljä jäljellä olevaa kertaa odottavat sinua turvassa. Jatketaan, kun sinulle sopii. Käykö tämä?\n\nTerveisin Kide"],
    tarjous:["Tee tarjous 12 hengen yritykselle kolmen kuukauden hyvinvointivalmennuksesta: 6 ryhmätreeniä etänä (150 €/kerta), henkilökohtainen ohjelma jokaiselle (60 €/hlö) ja loppumittaus (300 €). Yhteissumma laskettuna.",
     "Hyvinvointivalmennus, 12 henkilöä, 3 kuukautta\n\nRyhmätreenit etänä 6 × 150 €   900 €\nHenkilökohtainen ohjelma 12 × 60 €   720 €\nLoppumittaus ja yhteenveto   300 €\n\nYhteensä 1 920 € (alv 0 %)\n\nAloituspäivä sovitaan yhdessä. Tarjous on voimassa 30 päivää."]
   },
   remontti:{
-   some:["Olet Remontti Hallan somevastaava. Kirjoita Facebook-päivitys valmistuneesta kylpyhuoneremontista Tampereella. Kesto 3 viikkoa, vaaleat isot laatat ja seinään upotettu hylly, asiakas halusi helppohoitoisen tilan. Enintään 70 sanaa.",
-    "Valmista tuli! Tämä tamperelainen kylpyhuone sai kolmessa viikossa uuden ilmeen: vaaleat isot laatat ja seinään upotettu hylly. Asiakkaan toive oli valoisa ja helppohoitoinen tila, ja siihen päästiin.\n\nKiitos luottamuksesta!\n\nSuunnitteletko omaa kylpyhuoneremonttia? Laita viestiä, niin tullaan katsomaan ja tehdään tarjous."],
+   sparraus:["Toimi sparraajanani. Saan kuukaudessa 10 tarjouspyyntöä, mutta vain joka viides johtaa kauppaan. Yhden tarjouksen tekeminen vie 2 tuntia. Miten karsin turhat pyynnöt ajoissa? Laske, paljonko säästän, jos teen tarjouksen vain puolelle pyynnöistä.",
+    "Nyt: 10 tarjousta × 2 h = 20 h kuukaudessa. Niistä 16 h menee tarjouksiin, jotka eivät johda kauppaan.\n\nKolme tapaa karsia ajoissa:\n1. Lyhyt esikysely ennen käyntiä: aikataulu, budjettihaarukka ja kuvat kohteesta.\n2. Kerro hintahaarukka jo puhelimessa. Jäljelle jäävät ovat tosissaan.\n3. Maksullinen kartoituskäynti isoissa kohteissa, ja maksu hyvitetään, jos kauppa syntyy.\n\nJos teet tarjouksen viidelle pyynnölle kymmenestä, käytät 10 h ja säästät 10 h kuukaudessa. Jos kaupat pysyvät kahdessa, osumatarkkuus nousee 20 %:sta 40 %:iin.\n\nHaluatko, että kirjoitan esikyselyn valmiiksi?"],
    viesti:["Asiakas kysyy, miksi tarjouksemme on 2 000 € kalliimpi kuin kilpailijan. Hinnassamme on vedeneristys sertifioidulla menetelmällä ja kahden vuoden takuu. Kirjoita kohtelias vastaus, joka ei kuulosta puolustelulta.",
     "Hei, ja kiitos että kysyit suoraan! Hintaero syntyy kahdesta asiasta: vedeneristys tehdään meillä sertifioidulla menetelmällä, ja työllä on kahden vuoden takuu. Märkätilassa juuri ne ratkaisevat, kestääkö remontti vuosia.\n\nKäyn mielelläni tarjouksen kanssasi läpi rivi riviltä, jos se helpottaa vertailua.\n\nTerveisin Halla"],
    tarjous:["Tee tarjous 6 m² kylpyhuoneen remontista: purku 900 €, vedeneristys 1 200 €, laatoitus 2 400 €, kalusteiden asennus 800 €. Materiaalit asiakkaan. Mainitse kotitalousvähennys.",
     "Kylpyhuoneremontti 6 m²\n\nPurkutyöt   900 €\nVedeneristys sertifioidulla menetelmällä   1 200 €\nLaatoitus   2 400 €\nKalusteiden asennus   800 €\n\nYhteensä 5 300 € (sis. alv)\n\nMateriaalit asiakkaan hankkimina. Työn osuudesta voit hakea kotitalousvähennystä. Tarjous on voimassa 30 päivää."]
   },
   kauppa:{
-   some:["Olet kynttiläverkkokauppa Puoti Lumon somevastaava. Kirjoita Instagram-postaus uudesta tuoksusta Metsälampi: kuusi, sammal ja ripaus sitrusta. Tunnelmallinen sävy, enintään 60 sanaa, lopuksi kehotus tilata ja kolme hashtagia.",
-    "Uutuus: Metsälampi.\n\nKuusen havua, pehmeää sammalta ja ripaus sitrusta, kuin iltakävely metsäpolulla. Sytytä, käperry viltin alle ja anna tuoksun täyttää koko huone.\n\nMetsälampi on nyt kaupassa, linkki profiilissa.\n\n#tuoksukynttilä #kynttilät #hygge"],
+   sparraus:["Toimi sparraajanani. Viime kuun myynnit: Metsälampi 140 kpl, Vanilja 95, Merituuli 30, Kaneli 12. Kaikki maksavat 29 €. Mikä myy ja mikä ei? Ehdota, mitä teen joulukampanjassa.",
+    "Myynti yhteensä 277 kpl = 8 033 €.\n\nMetsälampi   140 kpl · 51 %\nVanilja   95 kpl · 34 %\nMerituuli   30 kpl · 11 %\nKaneli   12 kpl · 4 %\n\nKaksi tuoksua tuo 85 % myynnistä. Kaneli myy vähiten, vaikka se on klassinen joulutuoksu, joten se ei luultavasti ole vielä löytänyt ostajiaan.\n\nJoulukampanjaan:\n1. Lahjapakkaus Metsälampi + Kaneli. Suosikki vetää, ja Kaneli pääsee kokeiluun.\n2. Kaneli etusivulle joulutuoksuna joulukuun ajaksi.\n3. Merituuli tauolle talveksi ja takaisin keväällä.\n\nHaluatko, että kirjoitan lahjapakkauksen tuotekuvauksen?"],
    viesti:["Asiakas valittaa, että paketti on neljä päivää myöhässä. Pahoittele, kerro että selvitämme asian Postin kanssa ja anna 15 % alennuskoodi LUMO15. Lämmin sävy.",
     "Hei, olen todella pahoillani, että pakettisi on viivästynyt! Selvitän asian Postin kanssa heti tänään ja palaan sinulle viimeistään huomenna.\n\nPahoitteluna saat seuraavasta tilauksestasi 15 % alennuksen koodilla LUMO15. Kiitos kärsivällisyydestäsi!\n\nTerveisin Puoti Lumo"],
    tarjous:["Tee tarjous yritykselle 40 lahjarasiasta: rasia 24 €/kpl, logotarra 1,50 €/kpl, toimitus 25 €. Yli 30 kappaleen tilauksiin 10 % alennus tuotteista. Laske summat valmiiksi.",
     "Lahjarasiat yritykselle, 40 kpl\n\nLahjarasia 40 × 24,00 €   960,00 €\nLogotarra 40 × 1,50 €   60,00 €\nMääräalennus 10 %   −102,00 €\nToimitus   25,00 €\n\nYhteensä 943,00 € (sis. alv)\n\nTarjous on voimassa 30 päivää."]
   }
  };
-
  // ----- live chat -----
- const st = {trade:"kampaamo", task:"some", run:0};
+ const st = {trade:"kauppa", task:"sparraus", run:0};
  const pills = (list, cur) => list.map(x => `<button type="button" data-id="${x.id}" aria-pressed="${x.id===cur}">${esc(x.n)}</button>`).join('');
  function drawPills(){ $('trades').innerHTML = pills(TRADES, st.trade); $('tasks').innerHTML = pills(TASKS, st.task); }
  const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -399,25 +406,29 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
  drawPills(); play();
 
  // ----- bad vs good -----
- const BAD = {p:"kirjoita somepostaus kampaamolle",
-  a:"✨ Tervetuloa kampaamoomme! ✨\n\nMeiltä saat upeat hiukset ammattitaitoisilta kampaajilta. Tarjoamme laadukasta palvelua ja yksilöllistä otetta jokaiselle asiakkaalle. Tule käymään ja koe ainutlaatuinen kampaamokokemus! 💇‍♀️\n\n#kampaamo #hiukset #kauneus #tyyli #hiustenhoito #ammattilainen"};
+ const BAD = {p:"pitäisikö mun nostaa hintoja?",
+  a:"Hintojen nostaminen voi olla hyvä idea, mutta se riippuu monesta tekijästä. Tässä muutamia asioita, joita kannattaa harkita:\n\n1. Kilpailijoiden hinnat\n2. Asiakkaidesi maksuhalukkuus\n3. Kulujesi kehitys\n4. Palvelusi laatu ja arvo\n\nOn myös tärkeää viestiä hinnankorotuksesta selkeästi ja hyvissä ajoin. Toivottavasti tästä oli apua!"};
  const PARTS = [
-  ["Olet Kampaamo Sointun somevastaava.","Rooli","Kun tekoäly tietää, kenen puolesta se kirjoittaa, teksti kuulostaa yritykseltäsi eikä yleiseltä mainokselta."],
-  ["Kirjoita Instagram-postaus talven kuivista hiuksista.","Tehtävä ja aihe","Yksi selkeä tehtävä ja konkreettinen aihe. \"Somepostaus\" ei ole aihe, \"talven kuivat hiukset\" on."],
-  ["Sävy lämmin ja rento, sinuttelu.","Sävy","Kerro, miten haluat puhua asiakkaillesi. Muuten tekoäly valitsee sävyn puolestasi."],
-  ["Enintään 70 sanaa.","Raamit","Pituus ja muoto pitävät tekstin napakkana. Ilman niitä vastaus venyy."],
-  ["Lopuksi kehotus varata aika ja kolme hashtagia.","Lopetus","Kerro, mitä lukijan pitää tehdä seuraavaksi. Siitä syntyy myynti."]
+  ["Toimi talousosaavana sparraajanani.","Rooli","Rooli kertoo, millaista osaamista tekoälyn pitää käyttää. Sparraaja laskee ja haastaa, pelkkä kirjoittaja vain myötäilee."],
+  ["Pyöritän hierontayritystä: 30 asiakasta viikossa, hinta 65 €. Kuluni nousivat vuodessa 12 % ja kilpailijat ottavat 70–80 €.","Tausta ja luvut","Luvut ovat koko jutun ydin. Ilman niitä tekoäly voi antaa vain yleisiä neuvoja, jotka sopisivat kenelle tahansa."],
+  ["Laske kolme hintavaihtoehtoa ja montako asiakasta voin kussakin menettää ennen kuin viikkotuloni laskevat.","Tehtävä","Pyydä laskemaan ja vertailemaan, älä vain pohtimaan. Silloin saat vastauksen, jonka perusteella voit oikeasti päättää."],
+  ["Vastaa taulukkona ja anna yksi selkeä suositus perusteluineen.","Muoto","Kun kerrot muodon, et saa pitkää listaa \"kannattaa harkita\" -kohtia vaan valmiin päätöspohjan."],
+  ["Kysy lopuksi yksi tarkentava kysymys.","Lopetus","Kun tekoäly kysyy takaisin, siitä tulee keskustelukumppani eikä pelkkä tekstikone."]
  ];
- const GOOD_A = EX.kampaamo.some[1];
+ const PRICES = [[72,"2 160 €",28,2],[75,"2 250 €",26,4],[79,"2 370 €",25,5]];
+ const GOOD_HTML = `<p class="gp">Nyt: 30 × 65 € = <b>1 950 € viikossa</b></p>
+  <div class="gt"><table><thead><tr><th>Hinta</th><th>Jos kaikki jäävät</th><th>Tarvitset</th><th>Pelivara</th></tr></thead><tbody>${PRICES.map(r=>`<tr class="${r[0]===75?'best':''}"><td>${r[0]} €</td><td>${r[1]}</td><td>${r[2]} asiakasta</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>
+  <p class="gp"><b>Suositus: 75 €.</b> Hinta on yhä kilpailijoiden haarukan keskellä, tulosi nousevat noin 15 % eli enemmän kuin kulusi, ja voit menettää neljä asiakasta ennen kuin viikkotulot laskevat. Kerro korotuksesta kuukautta etukäteen ja tarjoa vakioasiakkaille kymmenen kerran kortti vielä vanhaan hintaan.</p>
+  <p class="gp"><b>Tarkentava kysymys:</b> kuinka moni asiakkaistasi käy säännöllisesti ja kuinka moni on kertakävijä?</p>`;
  const sel = {good:false, part:0};
  function drawCmp(){
   const g = sel.good;
   $('tog').setAttribute('aria-checked', g);
   $('lblBad').classList.toggle('on', !g); $('lblGood').classList.toggle('on', g);
   $('cRes').classList.toggle('good', g);
-  if (!g){ $('cPrompt').textContent = BAD.p; $('cAns').textContent = BAD.a; $('whyBox').innerHTML = `<p class="tip hand">Yksi lause, ei tietoa yrityksestä. Tulos voisi olla kenen tahansa.</p>`; return; }
+  if (!g){ $('cPrompt').textContent = BAD.p; $('cAns').innerHTML = `<p class="gp" style="white-space:pre-wrap">${esc(BAD.a)}</p>`; $('whyBox').innerHTML = `<p class="tip hand">Ei lukuja, ei tavoitetta. Vastaus sopisi kenelle tahansa.</p>`; return; }
   $('cPrompt').innerHTML = PARTS.map((x,i) => `<mark class="m${i+1}${i===sel.part?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-pressed="${i===sel.part}">${esc(x[0])}</mark>`).join(' ');
-  $('cAns').textContent = GOOD_A;
+  $('cAns').innerHTML = GOOD_HTML;
   const x = PARTS[sel.part];
   $('whyBox').innerHTML = `<div class="why"><b>${esc(x[1])}</b><p>${esc(x[2])}</p></div><p class="tip hand">klikkaa värejä, niin näet miksi se toimii</p>`;
  }
@@ -431,7 +442,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
  const skills = [
   ["Kehotteet, jotka toimivat","Rakenne, jolla saat jo ensimmäisellä yrityksellä käyttökelpoisen tekstin."],
   ["Yrityksesi oma ääni","Tallennamme työkaluun yrityksesi tiedot ja tavan puhua, ettei niitä tarvitse selittää joka kerta."],
-  ["Some viikoksi kerralla","Postausideat, kuvatekstit ja julkaisurytmi, joilla some ei enää vie iltojasi."],
+  ["Sparraus ja päätökset","Hinnoittelu, myyntiluvut ja uudet ideat: tekoäly laskee, vertailee ja haastaa ajatteluasi."],
   ["Viestit ja tarjoukset","Pohjat, joihin vaihdat vain nimen, päivän ja summan."],
   ["Muistiot ja ideointi","Kokousmuistiinpanoista selkeä yhteenveto ja tyhjästä paperista ensimmäinen luonnos."],
   ["Turvallinen käyttö","Mitä tietoja tekoälylle ei syötetä ja miten asetukset kannattaa säätää."]
