@@ -4,98 +4,124 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tekoälyapu pienyrityksille</title>
-<meta name="claude:search" content="Myyntisivu palvelulle, jossa pienyrittäjä oppii käyttämään tekoälyä omissa töissään. Sivulla voi kokeilla esimerkkejä, joissa valitaan toimiala ja tehtävä ja nähdään kehote ja tekoälyn vastaus. Lisäksi paketit hintoineen, session kulku, esittely ja usein kysytyt kysymykset. Musta sivu, magentan ja keltaisen värikentät, isot lihavat otsikot ja valokuva. Landing page, palvelusivu, koulutustarjous.">
+<meta name="claude:search" content="Myyntisivu palvelulle, jossa pienyrittäjä oppii käyttämään tekoälyä omissa töissään. Yläosassa on elävä keskusteluikkuna, jossa kehote ja tekoälyn vastaus kirjoittuvat näkyviin, ja alempana voi vaihtaa huonon ja hyvän kehotteen välillä ja tutkia hyvän kehotteen osat. Lisäksi paketit, session kulku, esittely ja kysymykset. Musta sivu, magenta ja keltainen, käsinkirjoitetut merkinnät ja valokuva. Landing page, palvelusivu, koulutustarjous.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:rgba(255,255,255,.7);--line:rgba(255,255,255,.16);--mag:#d10fd6;--mag2:#c714cc;--yel:#fffaa5;--panel:#121012}
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:rgba(255,255,255,.7);--line:rgba(255,255,255,.16);--mag:#d10fd6;--mag2:#c714cc;--yel:#fffaa5;--pink:#ffb3f0;--lil:#b9a7ff;--panel:#121012}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{margin:0;line-height:1.05;font-weight:900;letter-spacing:-.02em}
-h2{font-size:clamp(34px,5.4vw,64px)}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:900;letter-spacing:-.025em}
+h2{font-size:clamp(36px,5.6vw,68px)}
 h3{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 p{margin:0 0 1em;max-width:62ch}
 :focus-visible{outline:3px solid var(--yel);outline-offset:3px}
-.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(64px,9vw,130px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft)}
 h2+.lead{margin-top:20px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;background:var(--mag);color:#fff;font-weight:800;text-decoration:none;border:0;font-size:16px;cursor:pointer;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
+.hand{font-family:Caveat,"Comic Sans MS",cursive;font-weight:700;color:var(--yel);line-height:1.1}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;background:var(--mag);color:#fff;font-weight:800;text-decoration:none;border:0;font-size:16px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 8px 0 rgba(209,15,214,.35)}
 .btn.ghost{background:none;border:2px solid rgba(255,255,255,.5)}
 .btn.dark{background:#000;color:#fff}
 
 /* nav */
-nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);background:rgba(0,0,0,.85);backdrop-filter:blur(10px)}
-nav .logo{font-weight:900;font-size:18px;text-decoration:none;letter-spacing:-.01em}
-nav .logo i{font-style:normal;color:var(--mag)}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);background:rgba(0,0,0,.85);backdrop-filter:blur(10px)}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none}
+nav .logo img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--mag)}
 nav .links{display:flex;gap:26px;font-weight:600;font-size:15px}
 nav .links a{text-decoration:none;padding:10px 0}
 nav .links a:hover{color:var(--yel)}
-nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
+nav .btn{min-height:44px;padding:8px 20px;font-size:15px;white-space:nowrap}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;max-width:1340px;margin:0 auto;padding:clamp(32px,5vw,72px) max(5vw,16px) clamp(56px,7vw,96px)}
-.hero h1{font-size:clamp(42px,5.6vw,84px);line-height:1}
-.hero h1 em{font-style:italic;font-weight:800}
-.hero .lead{margin:26px 0 30px;max-width:36ch}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center;max-width:1340px;margin:0 auto;padding:clamp(36px,5vw,80px) max(5vw,16px) clamp(64px,8vw,110px)}
+.hi{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.hi img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--yel);transform:rotate(-4deg)}
+.hi .hand{font-size:30px;transform:rotate(-3deg)}
+.hero h1{font-size:clamp(44px,5.2vw,80px);line-height:.98}
+.hero h1 .u{position:relative;white-space:nowrap}
+.hero h1 .u svg{position:absolute;left:-4%;bottom:-.16em;width:108%;height:.34em;overflow:visible}
+.hero h1 .u path{stroke-dasharray:400;stroke-dashoffset:400;animation:draw .9s .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .lead{margin:28px 0 30px;max-width:34ch}
 .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .small{font-size:14px;color:var(--soft);margin-top:18px}
 .small b{color:var(--yel);font-weight:700}
-.pic{position:relative;max-width:520px;width:100%;justify-self:center}
-.pic .ph{aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--mag2)}
-.pic .ph img{width:100%;height:100%;object-fit:cover}
-.bub{position:absolute;max-width:78%;padding:14px 18px;border-radius:20px;font-size:15px;line-height:1.45;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.bub small{display:block;font-size:12px;font-weight:700;opacity:.7;margin-bottom:3px}
-.bub.q{left:-8%;bottom:31%;background:#fff;color:#000;border-bottom-left-radius:6px;font-weight:600}
-.bub.a{right:-6%;bottom:6%;background:var(--yel);color:#000;border-bottom-right-radius:6px}
-.bub.a b{font-weight:800}
 
-/* strip */
-.strip{background:var(--yel);color:#000;overflow:hidden;padding:18px 0;white-space:nowrap}
-.strip .row{display:inline-flex;gap:0;animation:slide 40s linear infinite}
-.strip span{font-weight:900;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.01em;padding:0 22px}
-.strip span::after{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--mag);margin-left:44px;vertical-align:middle}
-@keyframes slide{to{transform:translateX(-50%)}}
+/* live chat */
+.live{position:relative}
+.note{position:absolute;z-index:2;right:2%;top:-46px;display:flex;align-items:flex-end;gap:4px;transform:rotate(4deg)}
+.note .hand{font-size:28px}
+.chat{background:#fff;color:#111;border-radius:28px;box-shadow:16px 16px 0 var(--mag);overflow:hidden;transform:rotate(1deg)}
+.bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid #ececec}
+.bar i{width:12px;height:12px;border-radius:50%;background:#e4e4e4}
+.bar i:nth-child(1){background:#ff6b8a}.bar i:nth-child(2){background:#ffd24d}.bar i:nth-child(3){background:#46d39a}
+.bar span{margin-left:8px;font-size:13px;font-weight:700;color:#777}
+.picks{display:flex;flex-wrap:wrap;gap:6px;padding:14px 18px 0}
+.picks button{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid #e2e2e2;background:#fff;font:700 14px Montserrat,system-ui,sans-serif;color:#222;cursor:pointer}
+.picks button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.picks.t button[aria-pressed=true]{background:var(--mag2);border-color:var(--mag2)}
+.msgs{padding:18px;display:grid;gap:12px;height:420px;overflow:auto;align-content:start}
+.m{max-width:88%;padding:12px 16px;border-radius:20px;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.you{justify-self:end;background:#111;color:#fff;border-bottom-right-radius:6px}
+.m.ai{justify-self:start;background:#f6e6f7;border-bottom-left-radius:6px}
+.m small{display:block;font-size:12px;font-weight:800;opacity:.6;margin-bottom:4px}
+.caret::after{content:"";display:inline-block;width:2px;height:1em;background:currentColor;margin-left:2px;vertical-align:-2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:#b07ab3;animation:bob 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid #ececec;font-size:13px;color:#777}
+.foot button{border:0;background:none;font:800 14px Montserrat,system-ui,sans-serif;color:var(--mag2);cursor:pointer;min-height:40px;padding:0 6px}
 
-/* demo */
-.demo h2{max-width:16ch}
-.demo .lead{margin-top:18px}
-.ctrl{display:flex;flex-wrap:wrap;gap:22px 40px;margin:36px 0 26px}
-.ctrl fieldset{border:0;margin:0;padding:0}
-.ctrl legend{font-weight:700;font-size:14px;color:var(--soft);margin-bottom:10px;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips label{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:15px;cursor:pointer}
-.chips label:hover{border-color:rgba(255,255,255,.5)}
-.chips input:checked+label{background:#fff;color:#000;border-color:#fff}
-.chips input:focus-visible+label{outline:3px solid var(--yel);outline-offset:2px}
-.win{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:26px;overflow:hidden;border:1px solid var(--line)}
-.win>div{padding:clamp(22px,3vw,36px)}
-.win .you{background:var(--panel)}
-.win .ai{background:var(--mag2);color:#fff}
-.win .tag{display:inline-block;font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);margin-bottom:16px}
-.win .ai .tag{background:rgba(0,0,0,.22)}
-.win pre{margin:0;font:inherit;font-size:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.win .you pre{color:rgba(255,255,255,.86)}
-.win .ai pre{font-weight:500}
-.note{font-size:13px;color:var(--soft);margin-top:14px}
+/* switch section */
+.secret{background:var(--yel);color:#000}
+.secret .lead{color:#333}
+.sw{display:flex;align-items:center;gap:16px;margin:40px 0 28px;flex-wrap:wrap}
+.sw span{font-weight:900;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em;opacity:.35;transition:opacity .2s}
+.sw span.on{opacity:1}
+.tog{position:relative;width:92px;height:50px;border-radius:999px;border:0;background:#000;cursor:pointer;flex:none}
+.tog::after{content:"";position:absolute;top:6px;left:6px;width:38px;height:38px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.5,.6,1)}
+.tog[aria-checked=true]{background:var(--mag2)}
+.tog[aria-checked=true]::after{transform:translateX(42px)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.cmp>div{border-radius:24px;padding:clamp(22px,3vw,34px)}
+.cmp .p{background:#fff;border:2px solid #000}
+.cmp .r{background:#000;color:#fff;transition:background .3s}
+.cmp .r.good{background:var(--mag2)}
+.cmp .lbl{font-weight:800;font-size:13px;margin-bottom:14px;display:inline-block;padding:4px 12px;border-radius:999px;background:#000;color:#fff}
+.cmp .r .lbl{background:rgba(255,255,255,.18)}
+.cmp pre{margin:0;font:inherit;font-size:17px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.prompt mark{color:#000;padding:2px 4px;border-radius:6px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:outline .15s}
+.prompt mark:hover,.prompt mark.sel{outline:3px solid #000}
+.m1{background:var(--pink)}.m2{background:var(--yel);box-shadow:inset 0 0 0 2px #000}.m3{background:var(--lil)}.m4{background:#9ef0d0}.m5{background:#ffc78a}
+.why{margin-top:18px;padding:18px 20px;border-radius:18px;background:#000;color:#fff;min-height:96px}
+.why b{display:block;font-size:13px;font-weight:800;color:var(--yel);margin-bottom:4px}
+.why p{margin:0;color:rgba(255,255,255,.86);font-size:16px}
+.tip{margin-top:14px;font-size:26px;color:#000}
+.tip.hand{color:#000}
 
 /* skills */
-.skills{background:#fff;color:#000}
-.skills .lead{color:#3b3b3b}
-.sk{margin-top:44px;border-top:2px solid #000}
-.sk div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px 40px;padding:26px 0;border-bottom:1px solid #d8d8d8;align-items:baseline}
-.sk h3{font-size:clamp(22px,2.6vw,32px);font-weight:900;letter-spacing:-.02em}
-.sk p{margin:0;color:#3b3b3b}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:36px;font-weight:700}
-.tools span{padding:8px 16px;border-radius:999px;background:#000;color:#fff;font-size:15px}
-.tools em{font-style:normal;color:#3b3b3b;margin-right:6px}
+.sk{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sk div{padding:28px 26px 30px;border-radius:26px;color:#000;transition:transform .25s cubic-bezier(.3,1.5,.6,1)}
+.sk div:nth-child(1){background:var(--pink);transform:rotate(-2deg)}
+.sk div:nth-child(2){background:var(--yel);transform:rotate(1.5deg)}
+.sk div:nth-child(3){background:var(--lil);transform:rotate(-1deg)}
+.sk div:nth-child(4){background:#9ef0d0;transform:rotate(1deg)}
+.sk div:nth-child(5){background:#ffc78a;transform:rotate(-1.5deg)}
+.sk div:nth-child(6){background:#fff;transform:rotate(2deg)}
+.sk div:hover{transform:rotate(0) scale(1.04)}
+.sk h3{font-size:24px;font-weight:900;margin-bottom:10px;letter-spacing:-.02em}
+.sk p{margin:0;color:#222;font-size:16px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:30px;font-weight:700}
+.tools span{padding:8px 16px;border-radius:999px;border:2px solid var(--line);font-size:15px}
+.tools em{font-style:normal;color:var(--soft);margin-right:6px}
 
 /* packs */
 .pk{margin-top:44px;display:grid;gap:14px}
@@ -103,32 +129,28 @@ nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 .pk article.hl{background:var(--mag2)}
 .pk .nm h3{font-size:clamp(26px,3vw,38px);font-weight:900}
 .pk .nm div{color:var(--soft);font-weight:600;margin-top:6px}
-.pk article.hl .nm div{color:rgba(255,255,255,.85)}
+.pk article.hl .nm div,.pk article.hl ul,.pk article.hl .pr small{color:rgba(255,255,255,.9)}
 .pk ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;color:var(--soft)}
-.pk article.hl ul{color:rgba(255,255,255,.9)}
 .pk li{padding-left:20px;position:relative}
 .pk li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--yel)}
 .pk .pr{text-align:right}
 .pk .pr b{display:block;font-size:clamp(38px,4.4vw,56px);font-weight:900;line-height:1;letter-spacing:-.03em}
 .pk .pr small{display:block;font-size:13px;color:var(--soft);margin:6px 0 14px}
-.pk article.hl .pr small{color:rgba(255,255,255,.85)}
 .pk .pr .btn{min-height:46px;padding:10px 22px;font-size:15px}
 .pk article:not(.hl) .btn{background:#fff;color:#000}
 .pk article.hl .btn{background:#000}
-.pick{display:inline-block;background:var(--yel);color:#000;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.pick{display:inline-block;font-size:26px;transform:rotate(-4deg);margin-bottom:2px}
 .offer{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:20px 26px;border-radius:22px;border:2px dashed var(--yel)}
 .offer p{margin:0;font-weight:600}
 .offer b{color:var(--yel)}
 
 /* timeline */
 .tl{margin-top:40px}
-.bar{display:flex;border-radius:18px;overflow:hidden;min-height:96px}
-.bar div{padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.bar b{font-size:clamp(22px,2.6vw,32px);font-weight:900;line-height:1}
-.bar span{font-weight:700;font-size:15px;line-height:1.3}
-.bar .s1{background:#fff;color:#000}
-.bar .s2{background:var(--mag2)}
-.bar .s3{background:var(--yel);color:#000}
+.tbar{display:flex;border-radius:18px;overflow:hidden;min-height:96px}
+.tbar div{padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.tbar b{font-size:clamp(22px,2.6vw,32px);font-weight:900;line-height:1}
+.tbar span{font-weight:700;font-size:15px;line-height:1.3}
+.tbar .s1{background:#fff;color:#000}.tbar .s2{background:var(--mag2)}.tbar .s3{background:var(--yel);color:#000}
 .around{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
 .around div{border:1px solid var(--line);border-radius:18px;padding:20px 22px}
 .around h3{font-size:18px;margin-bottom:6px}
@@ -136,9 +158,11 @@ nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 
 /* about */
 .about{background:var(--mag2)}
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,72px);align-items:center}
-.about .ava{aspect-ratio:1;border-radius:50%;overflow:hidden;max-width:400px;width:100%;justify-self:center;background:#000}
-.about .ava img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);transform-origin:56% 38%}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,80px);align-items:center}
+.polar{position:relative;justify-self:center;width:min(100%,400px);background:#fff;padding:14px 14px 64px;border-radius:6px;transform:rotate(-3deg);box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.polar img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.polar .hand{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#222;font-size:30px}
+.tape{position:absolute;top:-16px;left:50%;width:110px;height:32px;margin-left:-55px;background:rgba(255,250,165,.85);transform:rotate(3deg)}
 .about p{font-size:clamp(17px,1.5vw,20px)}
 .about h2{margin-bottom:24px}
 
@@ -154,77 +178,85 @@ details p{color:var(--soft);margin:0 0 22px}
 /* final */
 .final{background:var(--yel);color:#000}
 .final .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
-.final h2{font-size:clamp(44px,7vw,96px);line-height:.98}
+.final h2{font-size:clamp(46px,7.4vw,104px);line-height:.96}
 .final p{color:#2a2a2a;margin:22px 0 28px;font-size:18px}
-.contact{display:grid;gap:0;border-top:2px solid #000}
+.contact{display:grid;border-top:2px solid #000}
 .contact a,.contact div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid rgba(0,0,0,.2);text-decoration:none;font-weight:800;font-size:18px}
 .contact span{font-weight:600;color:#444;font-size:15px}
 .contact a:hover{color:var(--mag2)}
 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px max(5vw,16px);font-size:14px;color:var(--soft)}
 
-@media(max-width:900px){
+@media(max-width:960px){
  nav .links{display:none}
- .hero,.about .wrap,.faq .wrap,.final .wrap{grid-template-columns:minmax(0,1fr)}
- .pic{max-width:420px}
- .bub.q{left:-2%}.bub.a{right:-2%}
- .win{grid-template-columns:minmax(0,1fr)}
+ .hero,.about .wrap,.faq .wrap,.final .wrap,.cmp{grid-template-columns:minmax(0,1fr)}
+ .live{margin-top:40px}
+ .sk{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pk article{grid-template-columns:minmax(0,1fr)}
  .pk .pr{text-align:left}
- .sk div{grid-template-columns:minmax(0,1fr)}
- .about .ava{max-width:300px}
 }
 @media(max-width:600px){
- .bar{flex-direction:column}
- .bar div{width:100%!important;flex-direction:row;align-items:baseline}
- .around{grid-template-columns:minmax(0,1fr)}
- .bub{font-size:14px;padding:11px 14px}
+ .sk,.around{grid-template-columns:minmax(0,1fr)}
+ .tbar{flex-direction:column}
+ .tbar div{width:100%!important;flex-direction:row;align-items:baseline}
+ .msgs{height:380px}
+ nav .lx{display:none}
+ .chat{transform:none;box-shadow:10px 10px 0 var(--mag)}
+ .note{right:0}
 }
 </style>
 </head>
 <body>
 
 <nav>
- <a class="logo" href="#">Nicola<i>.</i> Tekoälyapu</a>
- <div class="links"><a href="#kokeile">Kokeile</a><a href="#opit">Mitä opit</a><a href="#paketit">Hinnat</a><a href="#kysymykset">Kysymykset</a></div>
+ <a class="logo" href="#"><img id="navava" alt="">Nicola<span class="lx"> · Tekoälyapu</span></a>
+ <div class="links"><a href="#salaisuus">Salaisuus</a><a href="#opit">Mitä opit</a><a href="#paketit">Hinnat</a><a href="#kysymykset">Kysymykset</a></div>
  <a class="btn book" href="varaa.html">Varaa aika</a>
 </nav>
 
 <header class="hero">
  <div>
-  <h1>Tekoäly tekee rutiinit. <em>Sinä</em> teet loput.</h1>
+  <div class="hi"><img id="heroava" alt="Nicola"><span class="hand">Moi, mä oon Nicola!</span></div>
+  <h1>Tekoäly tekee rutiinit. <span class="u">Sinä<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 10" fill="none" stroke="#fffaa5" stroke-width="7" stroke-linecap="round"/></svg></span> teet loput.</h1>
   <p class="lead">Opetan sinulle kädestä pitäen, miten somepostaukset, asiakasviestit ja tarjoukset syntyvät minuuteissa sinun omalla äänelläsi.</p>
   <div class="cta">
    <a class="btn book" href="varaa.html">Varaa Pikastartti →</a>
-   <a class="btn ghost" href="#kokeile">Katso esimerkit</a>
+   <a class="btn ghost" href="#salaisuus">Mikä on salaisuus?</a>
   </div>
   <p class="small"><b>Aloitustarjous:</b> kolme ensimmäistä yrittäjää 99 € (normaalisti 190 €)</p>
  </div>
- <div class="pic">
-  <div class="ph" id="photo"></div>
-  <div class="bub q"><small>Sinä</small>Kirjoita kampaamolleni ensi viikon somepostaukset.</div>
-  <div class="bub a"><small>Tekoäly</small><b>Tässä viisi postausta</b> maanantaista perjantaihin, kuvaideoineen.</div>
+ <div class="live">
+  <div class="note"><span class="hand">kokeile, vaihda alaa!</span><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 6 C 26 8, 34 18, 30 36 M30 36 L22 28 M30 36 L37 27" fill="none" stroke="#fffaa5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="chat">
+   <div class="bar"><i></i><i></i><i></i><span>Tekoäly · esimerkki</span></div>
+   <div class="picks" id="trades" role="group" aria-label="Toimiala"></div>
+   <div class="picks t" id="tasks" role="group" aria-label="Tehtävä"></div>
+   <div class="msgs" id="msgs" aria-live="polite"></div>
+   <div class="foot"><span>Esimerkkiyritykset ovat keksittyjä.</span><button type="button" id="again">Kirjoita uudelleen ↻</button></div>
+  </div>
  </div>
 </header>
 
-<div class="strip" aria-label="Mitä opit tekemään"><div class="row" id="strip"></div></div>
-
-<section class="band demo" id="kokeile">
+<section class="band secret" id="salaisuus">
  <div class="wrap">
-  <h2>Näin se toimii käytännössä</h2>
-  <p class="lead">Valitse toimiala ja tehtävä. Näet kehotteen, jonka opit kirjoittamaan, ja tekoälyn vastauksen siihen.</p>
-  <div class="ctrl">
-   <fieldset><legend>Toimiala</legend><div class="chips" id="trades"></div></fieldset>
-   <fieldset><legend>Tehtävä</legend><div class="chips" id="tasks"></div></fieldset>
+  <h2>Sama tekoäly. Eri kehote.</h2>
+  <p class="lead">Useimmat kirjoittavat tekoälylle yhden lauseen ja saavat mainoksen näköistä tekstiä. Paina kytkintä ja katso, mitä tapahtuu, kun kehote on tehty kunnolla.</p>
+  <div class="sw">
+   <span id="lblBad" class="on">Tavallinen kehote</span>
+   <button class="tog" id="tog" role="switch" aria-checked="false" aria-label="Näytä hyvä kehote"></button>
+   <span id="lblGood">Nicolan opettama kehote</span>
   </div>
-  <div class="win" aria-live="polite">
-   <div class="you"><span class="tag">Sinun kehotteesi</span><pre id="prompt"></pre></div>
-   <div class="ai"><span class="tag">Tekoälyn vastaus</span><pre id="answer"></pre></div>
+  <div class="cmp">
+   <div class="p">
+    <span class="lbl">Kehote</span>
+    <pre class="prompt" id="cPrompt"></pre>
+    <div id="whyBox"></div>
+   </div>
+   <div class="r" id="cRes"><span class="lbl">Tekoälyn vastaus</span><pre id="cAns"></pre></div>
   </div>
-  <p class="note">Esimerkkiyritykset ovat keksittyjä. Sessiossa teemme samat pohjat sinun yrityksesi tiedoilla.</p>
  </div>
 </section>
 
-<section class="band skills" id="opit">
+<section class="band" id="opit">
  <div class="wrap">
   <h2>Mitä opit</h2>
   <p class="lead">Ei teoriaa eikä koodausta. Lähdet sessiosta valmiiden pohjien kanssa, joita käytät heti seuraavana päivänä.</p>
@@ -233,7 +265,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
  </div>
 </section>
 
-<section class="band" id="paketit">
+<section class="band" id="paketit" style="padding-top:0">
  <div class="wrap">
   <h2>Paketit ja hinnat</h2>
   <p class="lead">Sessiot pidetään etänä, työpajan voi pitää myös paikan päällä. Hinnat ovat arvonlisäverottomia.</p>
@@ -247,7 +279,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   <h2>Puolitoista tuntia, näin</h2>
   <p class="lead">Sinä teet omalla koneellasi, jotta taidot jäävät käteen. Minä ohjaan ja autan hiomaan pohjat valmiiksi.</p>
   <div class="tl">
-   <div class="bar" id="bar"></div>
+   <div class="tbar" id="tbar"></div>
    <div class="around">
     <div><h3>Ennen sessiota</h3><p>Täytät lyhyen lomakkeen: toimiala, aikaa vievimmät kirjoitustyöt ja muutama esimerkkiteksti.</p></div>
     <div><h3>Session jälkeen</h3><p>Saat pohjat ja muistilistan sähköpostilla. Viikon päästä kysyn, miten käyttö on lähtenyt käyntiin.</p></div>
@@ -258,7 +290,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 
 <section class="band about">
  <div class="wrap">
-  <div class="ava" id="ava"></div>
+  <div class="polar"><span class="tape"></span><img id="photo" alt="Nicola"><span class="hand">Nicola</span></div>
   <div>
    <h2>Hei, olen Nicola</h2>
    <p>Käytän tekoälyä joka päivä omassa työssäni sisällöntuotannossa, myyntiviesteissä ja suunnittelussa. Olen nähnyt, kuinka paljon aikaa se säästää, kun pohjat on tehty kunnolla.</p>
@@ -302,11 +334,9 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 
  const $ = id => document.getElementById(id);
  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
- const strip = ["Somepostaukset","Asiakasviestit","Tarjoukset","Kuvatekstit","Uutiskirjeet","Tuotekuvaukset","Muistiot","Oma tekoälyohje"];
- $('strip').innerHTML = [...strip, ...strip].map(s => `<span>${esc(s)}</span>`).join('');
-
- const TRADES = [{id:"kampaamo",n:"Kampaamo"},{id:"valmentaja",n:"Valmentaja"},{id:"remontti",n:"Remonttiyritys"},{id:"kauppa",n:"Verkkokauppa"}];
+ const TRADES = [{id:"kampaamo",n:"Kampaamo"},{id:"valmentaja",n:"Valmentaja"},{id:"remontti",n:"Remontti"},{id:"kauppa",n:"Verkkokauppa"}];
  const TASKS = [{id:"some",n:"Somepostaus"},{id:"viesti",n:"Vastaus asiakkaalle"},{id:"tarjous",n:"Tarjous"}];
  const EX = {
   kampaamo:{
@@ -342,24 +372,71 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
     "Lahjarasiat yritykselle, 40 kpl\n\nLahjarasia 40 × 24,00 €   960,00 €\nLogotarra 40 × 1,50 €   60,00 €\nMääräalennus 10 %   −102,00 €\nToimitus   25,00 €\n\nYhteensä 943,00 € (sis. alv)\n\nTarjous on voimassa 30 päivää."]
   }
  };
- const st = {trade:"kampaamo", task:"some"};
- const chips = (list, name, cur) => list.map(x => `<input type="radio" name="${name}" id="${name}-${x.id}" value="${x.id}" ${x.id===cur?'checked':''}><label for="${name}-${x.id}">${esc(x.n)}</label>`).join('');
- $('trades').innerHTML = chips(TRADES, 'trade', st.trade);
- $('tasks').innerHTML = chips(TASKS, 'task', st.task);
- function drawDemo(){ const [p,a] = EX[st.trade][st.task]; $('prompt').textContent = p; $('answer').textContent = a; }
- $('trades').addEventListener('change', e => { st.trade = e.target.value; drawDemo(); });
- $('tasks').addEventListener('change', e => { st.task = e.target.value; drawDemo(); });
- drawDemo();
 
- const skills = [
-  ["Kehotteet, jotka toimivat","Rakenne, jolla saat jo ensimmäisellä yrityksellä käyttökelpoisen tekstin, ja keinot, joilla hiot sen valmiiksi."],
-  ["Yrityksesi oma ääni","Tallennamme työkaluun yrityksesi tiedot ja tavan puhua, jotta niitä ei tarvitse selittää joka kerta uudelleen."],
-  ["Somesisältö viikoksi kerralla","Postausideat, kuvatekstit ja julkaisurytmi, joilla some ei enää vie iltojasi."],
-  ["Asiakasviestit ja tarjoukset","Pohjat, joihin vaihdat vain nimen, päivän ja summan."],
-  ["Muistiot, suunnitelmat ja ideointi","Kokousmuistiinpanoista selkeä yhteenveto ja tyhjästä paperista ensimmäinen luonnos."],
-  ["Turvallinen käyttö","Mitä tietoja tekoälylle ei syötetä ja miten työkalun asetukset kannattaa säätää."]
+ // ----- live chat -----
+ const st = {trade:"kampaamo", task:"some", run:0};
+ const pills = (list, cur) => list.map(x => `<button type="button" data-id="${x.id}" aria-pressed="${x.id===cur}">${esc(x.n)}</button>`).join('');
+ function drawPills(){ $('trades').innerHTML = pills(TRADES, st.trade); $('tasks').innerHTML = pills(TASKS, st.task); }
+ const wait = ms => new Promise(r => setTimeout(r, ms));
+ async function play(){
+  const run = ++st.run, [p, a] = EX[st.trade][st.task], box = $('msgs');
+  box.innerHTML = `<div class="m you"><small>Sinä</small><span id="tp"></span></div>`;
+  const tp = $('tp');
+  if (still){ tp.textContent = p; box.insertAdjacentHTML('beforeend', `<div class="m ai"><small>Tekoäly</small><span>${esc(a)}</span></div>`); return; }
+  tp.classList.add('caret');
+  for (let i = 0; i <= p.length; i += 2){ if (run !== st.run) return; tp.textContent = p.slice(0, i); await wait(14); }
+  tp.textContent = p; tp.classList.remove('caret');
+  box.insertAdjacentHTML('beforeend', `<div class="m ai"><small>Tekoäly</small><span id="ta"><span class="dots"><i></i><i></i><i></i></span></span></div>`);
+  box.scrollTop = box.scrollHeight;
+  await wait(700); if (run !== st.run) return;
+  const ta = $('ta'); ta.classList.add('caret');
+  for (let i = 0; i <= a.length; i += 3){ if (run !== st.run) return; ta.textContent = a.slice(0, i); box.scrollTop = box.scrollHeight; await wait(16); }
+  ta.textContent = a; ta.classList.remove('caret');
+ }
+ $('trades').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.trade = b.dataset.id; drawPills(); play(); });
+ $('tasks').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.task = b.dataset.id; drawPills(); play(); });
+ $('again').addEventListener('click', play);
+ drawPills(); play();
+
+ // ----- bad vs good -----
+ const BAD = {p:"kirjoita somepostaus kampaamolle",
+  a:"✨ Tervetuloa kampaamoomme! ✨\n\nMeiltä saat upeat hiukset ammattitaitoisilta kampaajilta. Tarjoamme laadukasta palvelua ja yksilöllistä otetta jokaiselle asiakkaalle. Tule käymään ja koe ainutlaatuinen kampaamokokemus! 💇‍♀️\n\n#kampaamo #hiukset #kauneus #tyyli #hiustenhoito #ammattilainen"};
+ const PARTS = [
+  ["Olet Kampaamo Sointun somevastaava.","Rooli","Kun tekoäly tietää, kenen puolesta se kirjoittaa, teksti kuulostaa yritykseltäsi eikä yleiseltä mainokselta."],
+  ["Kirjoita Instagram-postaus talven kuivista hiuksista.","Tehtävä ja aihe","Yksi selkeä tehtävä ja konkreettinen aihe. \"Somepostaus\" ei ole aihe, \"talven kuivat hiukset\" on."],
+  ["Sävy lämmin ja rento, sinuttelu.","Sävy","Kerro, miten haluat puhua asiakkaillesi. Muuten tekoäly valitsee sävyn puolestasi."],
+  ["Enintään 70 sanaa.","Raamit","Pituus ja muoto pitävät tekstin napakkana. Ilman niitä vastaus venyy."],
+  ["Lopuksi kehotus varata aika ja kolme hashtagia.","Lopetus","Kerro, mitä lukijan pitää tehdä seuraavaksi. Siitä syntyy myynti."]
  ];
- $('skills').innerHTML = skills.map(s => `<div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+ const GOOD_A = EX.kampaamo.some[1];
+ const sel = {good:false, part:0};
+ function drawCmp(){
+  const g = sel.good;
+  $('tog').setAttribute('aria-checked', g);
+  $('lblBad').classList.toggle('on', !g); $('lblGood').classList.toggle('on', g);
+  $('cRes').classList.toggle('good', g);
+  if (!g){ $('cPrompt').textContent = BAD.p; $('cAns').textContent = BAD.a; $('whyBox').innerHTML = `<p class="tip hand">Yksi lause, ei tietoa yrityksestä. Tulos voisi olla kenen tahansa.</p>`; return; }
+  $('cPrompt').innerHTML = PARTS.map((x,i) => `<mark class="m${i+1}${i===sel.part?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-pressed="${i===sel.part}">${esc(x[0])}</mark>`).join(' ');
+  $('cAns').textContent = GOOD_A;
+  const x = PARTS[sel.part];
+  $('whyBox').innerHTML = `<div class="why"><b>${esc(x[1])}</b><p>${esc(x[2])}</p></div><p class="tip hand">klikkaa värejä, niin näet miksi se toimii</p>`;
+ }
+ $('tog').addEventListener('click', () => { sel.good = !sel.good; drawCmp(); });
+ const pickPart = e => { const m = e.target.closest('mark'); if (!m) return; sel.part = +m.dataset.i; drawCmp(); };
+ $('cPrompt').addEventListener('click', pickPart);
+ $('cPrompt').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pickPart(e); $('cPrompt').querySelector('.sel')?.focus(); } });
+ drawCmp();
+
+ // ----- skills -----
+ const skills = [
+  ["Kehotteet, jotka toimivat","Rakenne, jolla saat jo ensimmäisellä yrityksellä käyttökelpoisen tekstin."],
+  ["Yrityksesi oma ääni","Tallennamme työkaluun yrityksesi tiedot ja tavan puhua, ettei niitä tarvitse selittää joka kerta."],
+  ["Some viikoksi kerralla","Postausideat, kuvatekstit ja julkaisurytmi, joilla some ei enää vie iltojasi."],
+  ["Viestit ja tarjoukset","Pohjat, joihin vaihdat vain nimen, päivän ja summan."],
+  ["Muistiot ja ideointi","Kokousmuistiinpanoista selkeä yhteenveto ja tyhjästä paperista ensimmäinen luonnos."],
+  ["Turvallinen käyttö","Mitä tietoja tekoälylle ei syötetä ja miten asetukset kannattaa säätää."]
+ ];
+ $('skills').innerHTML = skills.map((s,i) => `<div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
 
  const packs = [
   {id:"pikastartti", name:"Pikastartti", dur:"1,5 h etäsessio", price:"190 €", items:["Sinun omat työsi, ei yleistä teoriaa","5–10 valmista kehotepohjaa","Muistilista sähköpostilla samana päivänä"], cta:"Varaa"},
@@ -368,13 +445,13 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
  ];
  $('pk').innerHTML = packs.map(p => `
   <article class="${p.hl?'hl':''}">
-   <div class="nm">${p.hl?'<span class="pick">Suosituin</span>':''}<h3>${esc(p.name)}</h3><div>${esc(p.dur)}</div></div>
+   <div class="nm">${p.hl?'<span class="pick hand">suosituin!</span>':''}<h3>${esc(p.name)}</h3><div>${esc(p.dur)}</div></div>
    <ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
    <div class="pr"><b>${esc(p.price)}</b><small>alv 0 %</small><a class="btn" href="${BOOKING}#${esc(p.id)}">${esc(p.cta)}</a></div>
   </article>`).join('');
 
  const bar = [["15 min","Perusteet ja yrityksesi tiedot työkaluun","s1",15],["55 min","Teemme yhdessä kolme pohjaa sinun töihisi","s2",55],["20 min","Kokeilu ja kysymykset","s3",20]];
- $('bar').innerHTML = bar.map(b => `<div class="${b[2]}" style="width:${b[3]/90*100}%"><b>${esc(b[0])}</b><span>${esc(b[1])}</span></div>`).join('');
+ $('tbar').innerHTML = bar.map(b => `<div class="${b[2]}" style="width:${b[3]/90*100}%"><b>${esc(b[0])}</b><span>${esc(b[1])}</span></div>`).join('');
 
  const faq = [
   ["Tarvitsenko maksullisen tekoälytyökalun?","Et tarvitse. Työskentelemme siinä työkalussa, joka sinulla jo on. Kerron session aikana, milloin maksullisesta versiosta olisi sinulle hyötyä."],
@@ -388,9 +465,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 
  $('mail').href = `mailto:${EMAIL}`; $('mail').append(EMAIL);
  $('tel').href = `tel:${PHONE.replace(/\s/g,'')}`; $('tel').append(PHONE);
- const img = (src, alt) => { const i = document.createElement('img'); i.src = src; i.alt = alt; return i; };
- $('photo').appendChild(img(PHOTO, "Nicola"));
- $('ava').appendChild(img(AVATAR || PHOTO, ""));
+ $('photo').src = PHOTO; $('heroava').src = AVATAR; $('navava').src = AVATAR;
 }
 </script>
 </body>
