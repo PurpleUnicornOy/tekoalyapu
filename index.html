@@ -174,6 +174,8 @@ nav .btn{min-height:44px;padding:8px 20px;font-size:15px;white-space:nowrap}
 .about p{font-size:clamp(17px,1.5vw,20px)}
 .about h2{margin-bottom:24px}
 
+.modes{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.modes span{padding:10px 18px;border-radius:999px;background:#1a1a1a;border:1px solid #333;font-weight:700;font-size:15px}
 /* faq */
 .faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
 details{border-bottom:1px solid var(--line)}
@@ -276,7 +278,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 <section class="band" id="paketit" style="padding-top:0">
  <div class="wrap">
   <h2>Paketit ja hinnat</h2>
-  <p class="lead">Sessiot pidetään etänä, työpajan voi pitää myös paikan päällä. Hinnat ovat arvonlisäverottomia.</p>
+  <p class="lead">Sessiot pidetään etänä Teamsin kautta tai paikan päällä. Hinnat ovat arvonlisäverottomia.</p>
   <div class="pk" id="pk"></div>
   <div class="offer"><p><b>Aloitustarjous:</b> kolme ensimmäistä Pikastartti-asiakasta 99 €. Vastineeksi toivon lyhyen suosituksen.</p><a class="btn book" href="varaa.html#pikastartti">Varaa tarjoushintaan</a></div>
  </div>
@@ -286,6 +288,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
  <div class="wrap">
   <h2>Puolitoista tuntia, näin</h2>
   <p class="lead">Sinä teet omalla koneellasi, jotta taidot jäävät käteen. Minä ohjaan ja autan hiomaan pohjat valmiiksi.</p>
+  <div class="modes"><span>💻&nbsp; Etänä Teamsin kautta</span><span>📍&nbsp; Paikan päällä</span><span>🧾&nbsp; Sähköpostilasku tai verkkolasku</span></div>
   <div class="tl">
    <div class="tbar" id="tbar"></div>
    <div class="around">
@@ -325,12 +328,12 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   <div class="contact">
    <a id="mail" href="#"><span>Sähköposti</span></a>
    <a id="tel" href="#"><span>Puhelin</span></a>
-   <div><span>Laskutus</span>Lasku 14 pv, sis. alv</div>
+   <div><span>Laskutus</span>Sähköposti- tai verkkolasku, 14 pv</div>
   </div>
  </div>
 </section>
 
-<footer><span>Nicola · Tekoälyapu pienyrityksille</span><span>Etäsessiot koko Suomeen</span></footer>
+<footer><span>Nicola · Tekoälyapu pienyrityksille</span><span>Etänä koko Suomeen tai paikan päällä</span></footer>
 
 <script>
 {
@@ -450,7 +453,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
  $('skills').innerHTML = skills.map((s,i) => `<div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
 
  const packs = [
-  {id:"pikastartti", name:"Pikastartti", dur:"1,5 h etäsessio", price:"190 €", items:["Sinun omat työsi, ei yleistä teoriaa","5–10 valmista kehotepohjaa","Muistilista sähköpostilla samana päivänä"], cta:"Varaa"},
+  {id:"pikastartti", name:"Pikastartti", dur:"1,5 h, etänä tai paikan päällä", price:"190 €", items:["Sinun omat työsi, ei yleistä teoriaa","5–10 valmista kehotepohjaa","Muistilista sähköpostilla samana päivänä"], cta:"Varaa"},
   {id:"kayttoonotto", name:"Käyttöönotto", dur:"3 × 1,5 h, 2–3 viikkoa", price:"790 €", hl:true, items:["Kaikki Pikastartin sisältö","Yrityksesi oma tekoälyohje","Pohjat someen, sähköposteihin ja tarjouksiin","Viestituki sessioiden välissä"], cta:"Varaa alkukeskustelu"},
   {id:"tyopaja", name:"Tiimityöpaja", dur:"2–3 h, etänä tai paikan päällä", price:"990 €", items:["Koko henkilöstölle kerralla","Esimerkit teidän omista töistänne","Ohjeet turvalliseen käyttöön"], cta:"Kysy työpajasta"}
  ];
@@ -468,9 +471,9 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   ["Tarvitsenko maksullisen tekoälytyökalun?","Et tarvitse. Työskentelemme siinä työkalussa, joka sinulla jo on. Kerron session aikana, milloin maksullisesta versiosta olisi sinulle hyötyä."],
   ["En ole yhtään teknisesti lahjakas. Pärjäänkö?","Pärjäät. Sessiossa ei koodata eikä asenneta mitään. Jos osaat kirjoittaa sähköpostin, osaat käyttää tekoälyä."],
   ["Onko tietojeni syöttäminen tekoälylle turvallista?","Käymme läpi, mitä tietoja tekoälylle ei kannata syöttää, kuten asiakkaiden henkilötietoja tai luottamuksellisia tietoja, ja miten työkalun asetukset kannattaa säätää."],
-  ["Miten sessio pidetään?","Etänä Teamsin, Google Meetin tai Zoomin kautta. Jaat oman näyttösi, jotta teet itse ja opit samalla. Työpajan voi pitää myös paikan päällä."],
+  ["Miten sessio pidetään?","Etänä Teamsin kautta tai paikan päällä, kumpi sinulle sopii paremmin. Etänä jaat oman näyttösi, jotta teet itse ja opit samalla."],
   ["Entä jos en ehdi käyttää pohjia heti?","Pohjat säilyvät työkalussasi ja saat ne myös sähköpostilla. Viikon päästä lähetän kuulumisviestin, jos jokin askarruttaa."],
-  ["Miten laskutus hoituu?","Lasku sisältää arvonlisäveron, ja maksuaika on 14 päivää."]
+  ["Miten laskutus hoituu?","Laskutan sekä yksityishenkilöitä että yrityksiä. Yksityishenkilöille lähetän laskun sähköpostilla, yrityksille sähköpostilla tai verkkolaskuna. Laskuun lisätään arvonlisävero, ja maksuaika on 14 päivää."]
  ];
  $('faq').innerHTML = faq.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
 

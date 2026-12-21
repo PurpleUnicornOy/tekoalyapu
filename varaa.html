@@ -64,6 +64,7 @@ main{padding:clamp(20px,4vw,56px) max(5vw,16px)}
 .form{padding:28px;max-width:560px}
 .form .back{border:0;background:none;color:var(--mag2);font-weight:700;cursor:pointer;padding:10px 0;margin-bottom:8px}
 .form label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+.form select{width:100%;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:var(--panel2)}
 .form input,.form textarea{width:100%;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:var(--panel2)}
 .form textarea{min-height:110px;resize:vertical}
 .form input:focus,.form textarea:focus{border-color:var(--mag2);outline:none;box-shadow:0 0 0 3px rgba(209,15,214,.25)}
@@ -95,7 +96,7 @@ main{padding:clamp(20px,4vw,56px) max(5vw,16px)}
    <h1 id="pkName">Pikastartti</h1>
    <ul class="meta">
     <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="pkDur">1,5 h</span></li>
-    <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5 21 7v10l-5.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="pkWhere">Etäsessio, linkki lähetetään vahvistuksen yhteydessä</span></li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5 21 7v10l-5.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="pkWhere">Etänä Teamsin kautta tai paikan päällä</span></li>
     <li class="hi"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="pkPrice">190 € (alv 0 %)</span></li>
    </ul>
    <div class="pk" id="pk" role="radiogroup" aria-label="Valitse paketti"></div>
@@ -127,12 +128,16 @@ main{padding:clamp(20px,4vw,56px) max(5vw,16px)}
     <p id="chosen" style="color:var(--yel);font-weight:700;margin:0"></p>
     <label for="f-name">Nimi <span class="req">*</span></label>
     <input id="f-name" name="name" autocomplete="name" required>
-    <label for="f-company">Yritys ja toimiala <span class="req">*</span></label>
-    <input id="f-company" name="company" autocomplete="organization" required>
+    <label for="f-company">Yritys ja toimiala</label>
+    <input id="f-company" name="company" autocomplete="organization" placeholder="Jätä tyhjäksi, jos varaat yksityishenkilönä">
     <label for="f-email">Sähköposti <span class="req">*</span></label>
     <input id="f-email" name="email" type="email" autocomplete="email" required>
     <label for="f-phone">Puhelin</label>
     <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+    <label for="f-where">Toteutustapa</label>
+    <select id="f-where" name="where"><option>Etänä Teamsin kautta</option><option>Paikan päällä</option></select>
+    <label for="f-bill">Laskutustapa</label>
+    <select id="f-bill" name="bill"><option>Sähköpostilasku</option><option>Verkkolasku (yritykset)</option></select>
     <label for="f-msg">Mihin töihin haluaisit apua?</label>
     <textarea id="f-msg" name="msg" placeholder="Esim. somepostaukset, asiakasviestit, tarjoukset"></textarea>
     <div class="err" id="err" role="alert"></div>
@@ -194,8 +199,8 @@ let BUSY = {
  };
  const SLOT_MIN = 90;                    // varattavan ajan pituus minuutteina
  const PACKS = [
-  {id:"pikastartti", name:"Pikastartti", dur:"1,5 h", price:"190 € (alv 0 %)", where:"Etäsessio, linkki lähetetään vahvistuksen yhteydessä"},
-  {id:"kayttoonotto", name:"Käyttöönotto", dur:"Ensimmäinen sessio 1,5 h", price:"790 € (alv 0 %), 3 sessiota", where:"Etäsessiot, seuraavat ajat sovitaan yhdessä"},
+  {id:"pikastartti", name:"Pikastartti", dur:"1,5 h", price:"190 € (alv 0 %)", where:"Etänä Teamsin kautta tai paikan päällä"},
+  {id:"kayttoonotto", name:"Käyttöönotto", dur:"Ensimmäinen sessio 1,5 h", price:"790 € (alv 0 %), 3 sessiota", where:"Etänä Teamsin kautta tai paikan päällä, seuraavat ajat sovitaan yhdessä"},
   {id:"tyopaja", name:"Tiimityöpaja", dur:"20 min alkukartoitus", price:"990 € (alv 0 %)", where:"Puhelu tai etäpalaveri, työpajan aika sovitaan sen jälkeen"}
  ];
  // =====================================
@@ -264,7 +269,9 @@ let BUSY = {
    `Aika: ${fmtDay(new Date(y,m-1,d))} klo ${st.time} (Suomen aikaa)`,
    `Kesto: ${pack().dur}`,
    `Nimi: ${v('f-name')}`,
-   `Yritys ja toimiala: ${v('f-company')}`,
+   v('f-company') ? `Yritys ja toimiala: ${v('f-company')}` : 'Varaaja: yksityishenkilö',
+   `Toteutustapa: ${v('f-where')}`,
+   `Laskutustapa: ${v('f-bill')}${v('f-bill').startsWith('Verkko') ? ' (lähetän verkkolaskuosoitteen ja Y-tunnuksen)' : ''}`,
    `Sähköposti: ${v('f-email')}`,
    v('f-phone') ? `Puhelin: ${v('f-phone')}` : '',
    v('f-msg') ? `Toiveet: ${v('f-msg')}` : ''
@@ -288,7 +295,7 @@ let BUSY = {
  $('back').addEventListener('click', () => { show('stepPick'); snap(); });
  $('form').addEventListener('submit', e => {
   e.preventDefault();
-  const need = [['f-name','nimesi'],['f-company','yrityksesi ja toimialasi'],['f-email','sähköpostiosoitteesi']];
+  const need = [['f-name','nimesi'],['f-email','sähköpostiosoitteesi']];
   const miss = need.find(([id]) => !$(id).value.trim());
   if (miss){ $('err').textContent = `Kirjoita vielä ${miss[1]}.`; $(miss[0]).focus(); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('f-email').value.trim())){ $('err').textContent = 'Tarkista sähköpostiosoite.'; $('f-email').focus(); return; }
